@@ -1,0 +1,585 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Expedição Interdisciplinar - Japão</title>
+    <style>
+        /* Reset e estilos básicos */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background-color: #f9f9f9;
+        }
+        
+        /* Cabeçalho */
+        header {
+            background: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)), 
+                        url('https://images.unsplash.com/photo-1493976040374-85c8e12f0c0e?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            text-align: center;
+            padding: 2rem 1rem;
+            margin-bottom: 2rem;
+        }
+        
+        header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+        
+        header p {
+            font-size: 1.2rem;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        /* Navegação */
+        nav {
+            background-color: #b22222;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        
+        nav ul {
+            display: flex;
+            justify-content: center;
+            list-style: none;
+            flex-wrap: wrap;
+        }
+        
+        nav li {
+            margin: 0;
+        }
+        
+        nav a {
+            display: block;
+            color: white;
+            text-decoration: none;
+            padding: 1rem 1.5rem;
+            transition: background-color 0.3s;
+        }
+        
+        nav a:hover {
+            background-color: #8b0000;
+        }
+        
+        /* Seções */
+        section {
+            max-width: 1200px;
+            margin: 0 auto 3rem;
+            padding: 2rem;
+            background-color: white;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+        
+        section h2 {
+            color: #b22222;
+            border-bottom: 2px solid #b22222;
+            padding-bottom: 0.5rem;
+            margin-bottom: 1.5rem;
+        }
+        
+        section h3 {
+            color: #333;
+            margin: 1.5rem 0 0.5rem;
+        }
+        
+        section p {
+            margin-bottom: 1rem;
+        }
+        
+        /* Imagens */
+        .image-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            margin: 1.5rem 0;
+        }
+        
+        .image-container img {
+            max-width: 100%;
+            height: auto;
+            border-radius: 5px;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+        }
+        
+        /* Grid para disciplinas */
+        .disciplines-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 1.5rem;
+            margin-top: 1.5rem;
+        }
+        
+        .discipline-card {
+            background-color: #f5f5f5;
+            padding: 1.5rem;
+            border-radius: 8px;
+            border-left: 4px solid #b22222;
+        }
+        
+        /* Gráfico */
+        .chart-container {
+            background-color: #f5f5f5;
+            padding: 1.5rem;
+            border-radius: 8px;
+            margin: 1.5rem 0;
+        }
+        
+        .chart-bar {
+            display: flex;
+            align-items: center;
+            margin-bottom: 0.8rem;
+        }
+        
+        .chart-label {
+            width: 150px;
+            font-weight: bold;
+        }
+        
+        .chart-value {
+            height: 25px;
+            background-color: #b22222;
+            color: white;
+            display: flex;
+            align-items: center;
+            padding-left: 10px;
+            border-radius: 3px;
+        }
+        
+        /* Tabela */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 1.5rem 0;
+        }
+        
+        th, td {
+            padding: 0.8rem;
+            text-align: left;
+            border-bottom: 1px solid #ddd;
+        }
+        
+        th {
+            background-color: #f2f2f2;
+            font-weight: bold;
+        }
+        
+        /* Glossário */
+        .glossary {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 1rem;
+            margin: 1.5rem 0;
+        }
+        
+        .glossary-item {
+            background-color: #f5f5f5;
+            padding: 1rem;
+            border-radius: 5px;
+        }
+        
+        .japanese {
+            font-weight: bold;
+            color: #b22222;
+        }
+        
+        /* Rodapé */
+        footer {
+            background-color: #333;
+            color: white;
+            text-align: center;
+            padding: 2rem 1rem;
+            margin-top: 3rem;
+        }
+        
+        footer p {
+            margin-bottom: 0.5rem;
+        }
+        
+        /* Responsividade */
+        @media (max-width: 768px) {
+            nav ul {
+                flex-direction: column;
+            }
+            
+            section {
+                padding: 1.5rem;
+            }
+            
+            .disciplines-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            header h1 {
+                font-size: 2rem;
+            }
+            
+            section {
+                padding: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Expedição Interdisciplinar: Japão</h1>
+        <p>Uma jornada através da cultura, história, geografia e muito mais deste fascinante país asiático</p>
+    </header>
+    
+    <nav>
+        <ul>
+            <li><a href="#geografia">Geografia</a></li>
+            <li><a href="#historia">História</a></li>
+            <li><a href="#portugues">Português</a></li>
+            <li><a href="#matematica">Matemática</a></li>
+            <li><a href="#ciencias">Ciências</a></li>
+            <li><a href="#artes">Artes</a></li>
+            <li><a href="#educacao-fisica">Educação Física</a></li>
+            <li><a href="#ingles">Inglês</a></li>
+            <li><a href="#filosofia">Filosofia</a></li>
+            <li><a href="#economia">Economia</a></li>
+            <li><a href="#tecnologia">Tecnologia</a></li>
+        </ul>
+    </nav>
+    
+    <main>
+        <section id="geografia">
+            <h2>Geografia</h2>
+            <p>O Japão é um país insular localizado no Oceano Pacífico, ao largo da costa leste da Ásia. É formado por um arquipélago de 6.852 ilhas, sendo as quatro principais Honshu, Hokkaido, Kyushu e Shikoku.</p>
+            
+            <div class="image-container">
+                <img src="https://images.unsplash.com/photo-1540959733332-57c6b395f5a9?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80" alt="Monte Fuji, Japão" width="500">
+                <img src="https://images.unsplash.com/photo-1528164344705-47542687000d?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80" alt="Tóquio, Japão" width="500">
+            </div>
+            
+            <h3>Localização e Clima</h3>
+            <p>O Japão está situado entre o Mar do Japão, a oeste, e o Oceano Pacífico, a leste. O país possui um clima temperado com quatro estações distintas, embora varie de frio subártico no norte a subtropical no sul.</p>
+            
+            <h3>Aspectos Físicos</h3>
+            <p>Cerca de 73% do território japonês é montanhoso, com uma cadeia montanhosa atravessando cada uma das ilhas principais. O ponto mais alto é o Monte Fuji, um vulcão ativo com 3.776 metros de altitude. O Japão está localizado no Círculo de Fogo do Pacífico, uma área de intensa atividade sísmica e vulcânica.</p>
+        </section>
+        
+        <section id="historia">
+            <h2>História</h2>
+            <p>A história do Japão é marcada por períodos de isolamento e abertura, guerras civis, e uma rápida modernização que transformou o país em uma potência mundial.</p>
+            
+            <h3>Períodos Históricos Principais</h3>
+            <ul>
+                <li><strong>Período Jomon (c. 14.000 - 300 AEC):</strong> Primeiros habitantes do arquipélago japonês.</li>
+                <li><strong>Período Yamato (c. 250 - 710):</strong> Unificação do Japão sob o governo imperial.</li>
+                <li><strong>Período Heian (794 - 1185):</strong> Desenvolvimento da cultura aristocrática japonesa.</li>
+                <li><strong>Período Edo (1603 - 1868):</strong> Isolamento nacional sob o xogunato Tokugawa.</li>
+                <li><strong>Período Meiji (1868 - 1912):</strong> Modernização e ocidentalização do Japão.</li>
+                <li><strong>Século XX:</strong> Expansão imperial, Segunda Guerra Mundial e reconstrução pós-guerra.</li>
+            </ul>
+            
+            <h3>Cultura Tradicional</h3>
+            <p>A cultura japonesa é rica em tradições como a cerimônia do chá, ikebana (arranjo floral), caligrafia, e artes marciais. Festivais (matsuri) são realizados ao longo do ano, celebrando as estações e eventos históricos.</p>
+        </section>
+        
+        <section id="portugues">
+            <h2>Português</h2>
+            <h3>Reportagem: O Contraste entre Tradição e Modernidade no Japão</h3>
+            <p>No coração do Extremo Oriente, o Japão apresenta um fascinante paradoxo: é uma nação que abraçou o futuro sem abandonar suas raízes milenares. Andar pelas ruas de Tóquio é testemunhar essa dualidade: arranha-céus de aço e vidro convivem harmoniosamente com templos ancestrais, e executivos em ternos caros curvam-se respeitosamente diante de santuários xintoístas.</p>
+            
+            <p>Em Quioto, antiga capital imperial, a tradição parece respirar em cada canto. Gueixas deslizam silenciosamente pelas ruas de Gion, suas vestes de seda coloridas contrastando com a arquitetura moderna ao fundo. Os jardins zen, meticulosamente cuidados, oferecem refúgios de serenidade em meio à agitação urbana. Cada pedra, cada musgo, cada curva no caminho foi cuidadosamente planejada para evocar uma sensação de paz e harmonia com a natureza.</p>
+            
+            <p>Mas é no campo que se percebe a verdadeira essência do Japão tradicional. Em vilarejos remotos, agricultores ainda cultivam arroz usando técnicas seculares, enquanto artesãos dedicam suas vidas a preservar ofícios ancestrais como a fabricação de papel washi ou a cerâmica raku. Essas tradições não são meras relíquias do passado, mas elementos vivos que continuam a moldar a identidade nacional.</p>
+            
+            <p>O que torna o Japão verdadeiramente único é sua capacidade de integrar o novo sem descartar o antigo. É um país que nos ensina que progresso e tradição não são forças opostas, mas complementares - que o futuro pode ser construído sobre os alicerces do passado, criando uma sociedade que honra suas raízes enquanto avança corajosamente em direção ao amanhã.</p>
+        </section>
+        
+        <section id="matematica">
+            <h2>Matemática</h2>
+            <p>Análise de dados populacionais e econômicos do Japão:</p>
+            
+            <h3>População do Japão (2023)</h3>
+            <div class="chart-container">
+                <div class="chart-bar">
+                    <div class="chart-label">População total:</div>
+                    <div class="chart-value" style="width: 60%;">125,7 milhões</div>
+                </div>
+                <div class="chart-bar">
+                    <div class="chart-label">Densidade populacional:</div>
+                    <div class="chart-value" style="width: 85%;">347 hab/km²</div>
+                </div>
+                <div class="chart-bar">
+                    <div class="chart-label">População urbana:</div>
+                    <div class="chart-value" style="width: 92%;">92%</div>
+                </div>
+            </div>
+            
+            <h3>Indicadores Econômicos</h3>
+            <table>
+                <tr>
+                    <th>Indicador</th>
+                    <th>Valor</th>
+                    <th>Posição Mundial</th>
+                </tr>
+                <tr>
+                    <td>PIB (nominal)</td>
+                    <td>US$ 4,23 trilhões</td>
+                    <td>3º</td>
+                </tr>
+                <tr>
+                    <td>PIB per capita</td>
+                    <td>US$ 33.950</td>
+                    <td>28º</td>
+                </tr>
+                <tr>
+                    <td>Exportações</td>
+                    <td>US$ 698 bilhões</td>
+                    <td>4º</td>
+                </tr>
+                <tr>
+                    <td>Importações</td>
+                    <td>US$ 672 bilhões</td>
+                    <td>5º</td>
+                </tr>
+            </table>
+            
+            <h3>Distribuição Setorial da Economia</h3>
+            <div class="chart-container">
+                <div class="chart-bar">
+                    <div class="chart-label">Serviços:</div>
+                    <div class="chart-value" style="width: 70%;">70%</div>
+                </div>
+                <div class="chart-bar">
+                    <div class="chart-label">Indústria:</div>
+                    <div class="chart-value" style="width: 29%;">29%</div>
+                </div>
+                <div class="chart-bar">
+                    <div class="chart-label">Agricultura:</div>
+                    <div class="chart-value" style="width: 1%;">1%</div>
+                </div>
+            </div>
+        </section>
+        
+        <section id="ciencias">
+            <h2>Ciências</h2>
+            <h3>Biodiversidade e Ecossistemas</h3>
+            <p>O Japão possui uma rica biodiversidade devido à sua extensão latitudinal e variedade de habitats, desde florestas subárticas em Hokkaido até recifes de coral nas ilhas Okinawa.</p>
+            
+            <div class="image-container">
+                <img src="https://images.unsplash.com/photo-1542662565-7e4b66bae529?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80" alt="Macaco japonês nas neves" width="500">
+                <img src="https://images.unsplash.com/photo-1578662996442-48f60103fc96?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80" alt="Floresta de bambu no Japão" width="500">
+            </div>
+            
+            <h3>Espécies Endêmicas</h3>
+            <ul>
+                <li><strong>Macaco japonês (Macaca fuscata):</strong> O primata não humano que vive mais ao norte do mundo.</li>
+                <li><strong>Salamandra-gigante-japonesa (Andrias japonicus):</strong> Uma das maiores salamandras do mundo.</li>
+                <li><strong>Serow japonês (Capricornis crispus):</strong> Um mamífero ungulado encontrado nas florestas montanhosas.</li>
+                <li><strong>Tanuki (Nyctereutes procyonoides):</strong> Um canídeo conhecido no folclore japonês.</li>
+            </ul>
+            
+            <h3>Fenômenos Naturais</h3>
+            <p>O Japão está localizado no Círculo de Fogo do Pacífico, uma área com intensa atividade sísmica e vulcânica. O país tem cerca de 110 vulcões ativos e experimenta aproximadamente 1.500 terremotos por ano, a maioria de baixa intensidade. Tsunamis são outro fenômeno natural significativo, resultante de terremotos submarinos.</p>
+        </section>
+        
+        <section id="artes">
+            <h2>Artes</h2>
+            <p>A arte japonesa é caracterizada por sua elegância, simplicidade e atenção aos detalhes, refletindo valores estéticos únicos como wabi-sabi (a beleza da imperfeição) e mono no aware (a sensibilidade ao efêmero).</p>
+            
+            <div class="disciplines-grid">
+                <div class="discipline-card">
+                    <h3>Arquitetura</h3>
+                    <p>Caracterizada pelo uso de madeira, estruturas elevadas com telhados curvos, e integração com a natureza. Exemplos notáveis incluem templos budistas, santuários xintoístas e castelos.</p>
+                </div>
+                
+                <div class="discipline-card">
+                    <h3>Pintura</h3>
+                    <p>Inclui estilos tradicionais como Yamato-e (pinturas japonesas), Sumi-e (pintura com tinta nanquim) e Ukiyo-e (estampas de madeira que influenciaram artistas ocidentais como Van Gogh).</p>
+                </div>
+                
+                <div class="discipline-card">
+                    <h3>Caligrafia (Shodō)</h3>
+                    <p>A arte da escrita considerada uma forma de meditação e expressão espiritual, valorizando a beleza do traço e o fluxo da tinta.</p>
+                </div>
+                
+                <div class="discipline-card">
+                    <h3>Cerimônia do Chá (Chadō)</h3>
+                    <p>Mais do que simplesmente preparar chá, é uma prática espiritual que incorpora elementos de arquitetura, jardinagem, cerâmica e caligrafia.</p>
+                </div>
+            </div>
+            
+            <h3>Artes Cênicas</h3>
+            <p>O Japão tem tradições teatrais únicas como o Noh (teatro dramático com máscaras), Kabuki (teatro popular com maquiagem elaborada) e Bunraku (teatro de bonecos). A música tradicional inclui instrumentos como o shamisen, koto e shakuhachi.</p>
+        </section>
+        
+        <section id="educacao-fisica">
+            <h2>Educação Física</h2>
+            <p>O Japão tem uma rica tradição em artes marciais e esportes, tanto tradicionais quanto modernos.</p>
+            
+            <h3>Artes Marciais Tradicionais (Budo)</h3>
+            <ul>
+                <li><strong>Judô:</strong> Criado por Jigoro Kano em 1882, significa "caminho suave".</li>
+                <li><strong>Karate:</strong> Originário de Okinawa, significa "mãos vazias".</li>
+                <li><strong>Aikidô:</strong> Desenvolvido por Morihei Ueshiba, foca na defesa sem ferir o oponente.</li>
+                <li><strong>Kendô:</strong> Esgrima japonesa com espadas de bambu.</li>
+                <li><strong>Kyūdō:</strong> Arte marcial do tiro com arco.</li>
+            </ul>
+            
+            <h3>Esportes Populares</h3>
+            <p>Além das artes marciais, o beisebol é extremamente popular no Japão, tanto profissionalmente quanto nas ligas escolares. O futebol ganhou popularidade significativa após a criação da J-League em 1992. O sumô mantém seu status como esporte nacional, com torneios regulares que atraem grande atenção da mídia.</p>
+            
+            <h3>Eventos Esportivos</h3>
+            <p>O Japão sediou os Jogos Olímpicos de Verão em Tóquio (1964) e novamente em 2021 (adiados para 2021 devido à pandemia). O país também sediou a Copa do Mundo de Rugby em 2019 e a Copa do Mundo FIFA em 2002 (em conjunto com a Coreia do Sul).</p>
+        </section>
+        
+        <section id="ingles">
+            <h2>Inglês</h2>
+            <h3>Japanese-English Glossary</h3>
+            
+            <div class="glossary">
+                <div class="glossary-item">
+                    <span class="japanese">Konnichiwa</span> - Hello / Good afternoon
+                </div>
+                <div class="glossary-item">
+                    <span class="japanese">Arigatō</span> - Thank you
+                </div>
+                <div class="glossary-item">
+                    <span class="japanese">Sumimasen</span> - Excuse me / I'm sorry
+                </div>
+                <div class="glossary-item">
+                    <span class="japanese">Hai</span> - Yes
+                </div>
+                <div class="glossary-item">
+                    <span class="japanese">Iie</span> - No
+                </span></div>
+                <div class="glossary-item">
+                    <span class="japanese">Ohayō gozaimasu</span> - Good morning
+                </div>
+                <div class="glossary-item">
+                    <span class="japanese">Konbanwa</span> - Good evening
+                </div>
+                <div class="glossary-item">
+                    <span class="japanese">Oyasumi nasai</span> - Good night
+                </div>
+                <div class="glossary-item">
+                    <span class="japanese">Sayōnara</span> - Goodbye
+                </div>
+                <div class="glossary-item">
+                    <span class="japanese">Itadakimasu</span> - Said before eating (similar to "bon appétit")
+                </div>
+            </div>
+            
+            <h3>Cultural Notes</h3>
+            <p>Japanese has different levels of formality in speech. The phrases above are in polite form, appropriate for most situations. When speaking with close friends or family, casual forms are used.</p>
+            
+            <p>Bowing (ojigi) is an important part of Japanese etiquette. The depth and duration of the bow depend on the situation and the relationship between people.</p>
+        </section>
+        
+        <section id="filosofia">
+            <h2>Filosofia e Sociologia</h2>
+            <p>A sociedade japonesa é moldada por valores culturais profundamente enraizados que influenciam comportamentos, relações sociais e visões de mundo.</p>
+            
+            <h3>Valores Fundamentais</h3>
+            <div class="disciplines-grid">
+                <div class="discipline-card">
+                    <h3>Wa (和) - Harmonia</h3>
+                    <p>O valor da harmonia social é central na cultura japonesa, priorizando a cooperação e evitando conflitos diretos.</p>
+                </div>
+                
+                <div class="discipline-card">
+                    <h3>Giri (義理) - Dever e Obrigação</h3>
+                    <p>O senso de dever e obrigação para com os outros, especialmente superiores, familiares e sociedade.</p>
+                </div>
+                
+                <div class="discipline-card">
+                    <h3>Omoiyari (思いやり) - Consideração</h3>
+                    <p>A capacidade de se colocar no lugar do outro e agir com sensibilidade às necessidades e sentimentos alheios.</p>
+                </div>
+                
+                <div class="discipline-card">
+                    <h3>Gaman (我慢) - Perseverança</h3>
+                    <p>A virtude de suportar dificuldades com paciência e dignidade, sem se queixar.</p>
+                </div>
+            </div>
+            
+            <h3>Estrutura Social</h3>
+            <p>A sociedade japonesa tradicionalmente valoriza a hierarquia e o respeito pelos mais velhos e por aqueles em posições de autoridade. O conceito de uchi-soto (dentro-fora) define relacionamentos, distinguindo claramente entre grupos internos (família, empresa) e externos.</p>
+            
+            <h3>Religião e Espiritualidade</h3>
+            <p>O xintoísmo, religião indígena do Japão, enfatiza a pureza e a reverência pela natureza (kami). O budismo, introduzido no século VI, trouxe conceitos como impermanência e iluminação. Muitos japoneses praticam elementos de ambas as religiões em diferentes contextos de vida.</p>
+        </section>
+        
+        <section id="economia">
+            <h2>Economia e Empreendedorismo</h2>
+            <p>O Japão possui a terceira maior economia do mundo, caracterizada por setores de alta tecnologia, manufacturing avançado e forte ética de trabalho.</p>
+            
+            <h3>Principais Setores Econômicos</h3>
+            <ul>
+                <li><strong>Automotivo:</strong> Toyota, Honda, Nissan são marcas globais líderes.</li>
+                <li><strong>Eletrônicos e Tecnologia:</strong> Sony, Panasonic, Toshiba, Nintendo.</li>
+                <li><strong>Robótica:</strong> Liderança mundial em automação e robótica industrial.</li>
+                <li><strong>Indústria Pesada:</strong> Siderurgia, construção naval, maquinário pesado.</li>
+                <li><strong>Turismo:</strong> Em crescimento, com destaque para patrimônios culturais e naturais.</li>
+            </ul>
+            
+            <h3>Modelos de Negócios Japoneses</h3>
+            <p>O sistema keiretsu - redes de empresas com relações comerciais e participações cruzadas - tem sido uma característica distintiva da economia japonesa. Empresas como Mitsubishi, Sumitomo e Mitsui operam como conglomerados diversificados.</p>
+            
+            <h3>Empreendedorismo</h3>
+            <p>Embora tradicionalmente valorizando a estabilidade do emprego em grandes corporações, o Japão tem visto crescimento no empreendedorismo, especialmente em setores de tecnologia. Tóquio é um centro emergente de startups, com apoio governamental através de iniciativas como o Japan Innovation Network.</p>
+        </section>
+        
+        <section id="tecnologia">
+            <h2>Tecnologia da Informação</h2>
+            <p>O Japão é reconhecido mundialmente por suas inovações tecnológicas e infraestrutura digital avançada.</p>
+            
+            <h3>Inovações Tecnológicas</h3>
+            <div class="disciplines-grid">
+                <div class="discipline-card">
+                    <h3>Robótica</h3>
+                    <p>Liderança em robótica industrial e de serviços, com empresas como Fanuc e SoftBank Robotics.</p>
+                </div>
+                
+                <div class="discipline-card">
+                    <h3>Inteligência Artificial</h3>
+                    <p>Pesquisa avançada em IA, com aplicações em manufatura, saúde e serviços.</p>
+                </div>
+                
+                <div class="discipline-card">
+                    <h3>Internet das Coisas (IoT)</h3>
+                    <p>Implementação extensiva em cidades inteligentes, agricultura e indústria.</p>
+                </div>
+                
+                <div class="discipline-card">
+                    <h3>5G e Telecomunicações</h3>
+                    <p>Rede de comunicações móveis de alta velocidade em expansão nacional.</p>
+                </div>
+            </div>
+            
+            <h3>Infraestrutura Digital</h3>
+            <p>O Japão possui uma das infraestruturas de internet mais avançadas do mundo, com velocidades médias de conexão entre as mais altas globalmente. A fibra óptica está amplamente disponível, mesmo em áreas rurais.</p>
+            
+            <h3>Startups e Ecossistema de Inovação</h3>
+            <p>Distritos como Shibuya e Akihabara em Tóquio são conhecidos como centros de tecnologia e inovação. O governo japonês tem implementado políticas para promover startups, incluindo o Fundo de Inovação do Japão e programas de visto para empreendedores.</p>
+        </section>
+    </main>
+    
+    <footer>
+        <p><strong>Aluno:</strong> Arthur Wiggers</p>
+        <p><strong>Unidade Curricular:</strong> Publicar Aplicações Web</p>
+        <p><strong>Projeto:</strong> Site Estático - Expedição Interdisciplinar sobre o Japão</p>
+        <p><strong>Tecnologias Utilizadas:</strong> HTML, CSS, GitHub Pages</p>
+        <p><strong>Créditos das Imagens:</strong> Unsplash - Fotos de uso livre para fins educacionais</p>
+        <p><strong>Fontes de Pesquisa:</strong> Wikipedia, Japan National Tourism Organization, World Bank Data</p>
+    </footer>
+</body>
+</html>
